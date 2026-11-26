@@ -62,6 +62,7 @@ jobs:
         with:
           name: Mediaplayer-Windows
           path: dist/installer/*.exe
+          retention-days: 5 # Speicher des Kontos ist knapp; dauerhaft liegen Pakete im Release
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
@@ -107,6 +108,7 @@ jobs:
         with:
           name: Mediaplayer-macOS
           path: dist/*.dmg
+          retention-days: 5 # Speicher des Kontos ist knapp; dauerhaft liegen Pakete im Release
 
       - name: Release
         if: startsWith(github.ref, 'refs/tags/v')
